@@ -562,7 +562,8 @@ async function loadEntries(){
  renderEntries();
 }
 
-function renderEntries(){
+
+  function renderEntries(){
  Object.keys(pageNames).forEach(type=>{
   const list=document.getElementById(type+"List");
   const items=entries.filter(e=>e.page_type===type);
@@ -573,18 +574,10 @@ function renderEntries(){
   }
 
   list.innerHTML="";
+
   items.forEach(entry=>{
    const box=document.createElement("div");
    box.className="entry";
-
-   const heading=document.createElement("h3");
-   heading.textContent=entry.title;
-
-   const date=document.createElement("small");
-   date.textContent=new Date(entry.created_at).toLocaleString();
-
-   const content=document.createElement("p");
-   content.textContent=entry.content;
 
    const actions=document.createElement("div");
    actions.className="actions";
@@ -615,11 +608,44 @@ function renderEntries(){
    remove.onclick=()=>deleteEntry(entry.id);
 
    actions.append(edit,share,txt,pdf,remove);
-   box.append(heading,date,content,actions);
+
+   if(type==="prayers"){
+    const sheet=document.createElement("div");
+    sheet.className="prayer-sheet";
+
+    const writing=document.createElement("div");
+    writing.className="prayer-writing";
+
+    const heading=document.createElement("h3");
+    heading.textContent=entry.title;
+
+    const date=document.createElement("small");
+    date.textContent=new Date(entry.created_at).toLocaleDateString();
+
+    const content=document.createElement("p");
+    content.textContent=entry.content;
+
+    writing.append(heading,date,content);
+    sheet.appendChild(writing);
+    box.append(sheet,actions);
+
+   }else{
+    const heading=document.createElement("h3");
+    heading.textContent=entry.title;
+
+    const date=document.createElement("small");
+    date.textContent=new Date(entry.created_at).toLocaleString();
+
+    const content=document.createElement("p");
+    content.textContent=entry.content;
+
+    box.append(heading,date,content,actions);
+   }
+
    list.appendChild(box);
   });
  });
-}
+   }
 
 // ============================================
 // EDIT AND DELETE
