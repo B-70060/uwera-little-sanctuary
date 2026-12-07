@@ -122,8 +122,51 @@ main{max-width:1000px;margin:auto;padding:25px 16px 50px}
 .tile h3{margin:9px 0 5px}
 .tile p{font-size:13px;line-height:1.5}
 .entry{
- background:#eef3e9;padding:17px;border-radius:15px;
- margin:12px 0;overflow-wrap:anywhere;
+ background:transparent;
+ padding:12px 0;
+ border-radius:15px;
+ margin:18px 0;
+ overflow-wrap:anywhere;
+}
+
+.prayer-sheet{
+ width:100%;
+ max-width:520px;
+ aspect-ratio:691 / 1037;
+ margin:15px auto;
+ position:relative;
+ background:url('prayer-template.jpg') center / 100% 100% no-repeat;
+}
+
+.prayer-writing{
+ position:absolute;
+ left:19%;
+ right:15%;
+ top:21%;
+ bottom:16%;
+ overflow:auto;
+ color:#303030;
+ font-family:'Playfair Display',serif;
+ padding:5px;
+}
+
+.prayer-writing h3{
+ text-align:center;
+ font-size:clamp(14px,4vw,22px);
+ margin:0 0 8px;
+}
+
+.prayer-writing small{
+ display:block;
+ text-align:center;
+ font-size:10px;
+ margin-bottom:12px;
+}
+
+.prayer-writing p{
+ white-space:pre-wrap;
+ line-height:1.65;
+ font-size:clamp(11px,3vw,16px);
 }
 .entry h3{margin:0 0 5px}
 .entry p{white-space:pre-wrap;line-height:1.7}
